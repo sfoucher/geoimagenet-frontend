@@ -11,9 +11,6 @@ import { CssBaseline, MuiThemeProvider } from '@material-ui/core';
 import { ApolloProvider } from 'react-apollo';
 import { ApolloClient } from 'apollo-client';
 import { Platform } from './components/Platform/Platform';
-import { Datasets } from './components/Datasets/Datasets';
-import { Models } from './components/Models/Models';
-import { Benchmarks } from './components/Benchmarks';
 import { theme, ThemedComponent } from './utils/react';
 import { PresentationContainer } from './components/Presentation/Presentation';
 import type { OpenLayersStore } from './model/store/OpenLayersStore';
@@ -29,7 +26,6 @@ type Props = {
   geoImageNetStore: GeoImageNetStore,
   storeActions: StoreActions,
   userInteractions: UserInteractions,
-  thelper_model_upload_instructions_url: string,
   contact_email: string,
   client: ApolloClient,
 };
@@ -41,7 +37,6 @@ class App extends React.Component<Props> {
       geoImageNetStore,
       storeActions,
       userInteractions,
-      thelper_model_upload_instructions_url,
       contact_email,
     } = this.props;
     return (
@@ -54,15 +49,6 @@ class App extends React.Component<Props> {
             userInteractions={userInteractions}
           />
         </Route>
-        <Route path='/datasets'>
-          <Datasets
-            geoImageNetStore={geoImageNetStore}
-          />
-        </Route>
-        <Route path='/models'>
-          <Models model_upload_instructions_url={thelper_model_upload_instructions_url} />
-        </Route>
-        <Route path='/benchmarks'><Benchmarks /></Route>
         <Route path='/'>
           <ThemedComponent>
             <div style={{ height: '100%' }}>

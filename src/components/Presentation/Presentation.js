@@ -10,7 +10,6 @@ import { TaxonomyPresentation } from './TaxonomyPresentation';
 
 import { Logos } from '../Logos';
 import { Login } from '../Login';
-import { Benchmarks } from '../Benchmarks';
 
 import logo_gin from '../../img/logos/logo_trans_GIN.png';
 
@@ -96,20 +95,6 @@ function ChangeLanguage() {
       <MenuItem value='fr'>{t('util:french')}</MenuItem>
       <MenuItem value='en'>{t('util:english')}</MenuItem>
     </WhiteSelect>
-  );
-}
-
-function BenchmarksPanel() {
-  const { t } = useTranslation();
-  return (
-    <React.Fragment>
-      <ul>
-        <li>{t('intro:benchmarks.item_1')}</li>
-        <li>{t('intro:benchmarks.item_2')}</li>
-        <li>{t('intro:benchmarks.item_3')}</li>
-        <li>{t('intro:benchmarks.item_4')}</li>
-      </ul>
-    </React.Fragment>
   );
 }
 
@@ -310,15 +295,11 @@ export const PresentationContainer = withStyles(({ values }) => ({
     gridRow: '9/10',
   },
   publications: {
-    gridColumn: '4/6',
+    gridColumn: '4/7',
     gridRow: '6/7',
   },
-  benchmarks: {
-    gridColumn: '6/7',
-    gridRow: '6/8',
-  },
   collaborators: {
-    gridColumn: '3/6',
+    gridColumn: '3/7',
     gridRow: '7/8',
   },
   team: {
@@ -404,17 +385,6 @@ export const PresentationContainer = withStyles(({ values }) => ({
       </div>
       <div className={classes.logoLeft}><img alt='Logo GeoImageNet' src={logo_gin} /></div>
       <div className={classes.logos}><Logos /></div>
-      <div className={classes.benchmarks}>
-        <LessOpaquePaper
-          title={t('title:benchmarks')}
-          content={(
-            <React.Fragment>
-              <BenchmarksPanel />
-              <Benchmarks />
-            </React.Fragment>
-        )}
-        />
-      </div>
       <div className={classes.mission}>
         <LessOpaquePaper title={t('title:mission')} content={<Mission />} maxWidth='lg' />
       </div>

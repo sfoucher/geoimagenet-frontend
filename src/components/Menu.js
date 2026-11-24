@@ -68,18 +68,6 @@ class Menu extends Component<Props> {
       title: 'Map',
       href: '/platform',
     },
-    {
-      title: 'Datasets',
-      href: '/datasets',
-    },
-    {
-      title: 'Models',
-      href: '/models',
-    },
-    {
-      title: 'Benchmark',
-      href: '/benchmarks',
-    },
   ];
 
   render() {
