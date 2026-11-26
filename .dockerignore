@@ -18,3 +18,6 @@ node_modules
 .gitchangelog.rc
 static/js
 venv
+
+# no environment files in a public image
+.env*
