@@ -15,6 +15,7 @@ Dockerfile
 **/*.py[cod]
 
 node_modules
+dist
 .gitchangelog.rc
 static/js
 venv
