@@ -3,6 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title><%= htmlWebpackPlugin.options.title %></title>
+    <script src="/config.js"></script>
+    <script>
+      if (typeof window.GEOIMAGENET_API_URL === 'undefined') {
+        document.write('<p>Configuration missing: /config.js was not loaded</p>');
+      }
+    </script>
 </head>
 <body>
 </body>

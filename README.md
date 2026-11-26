@@ -14,26 +14,17 @@ Anything under `GIN/` should technically be agnostic of any framework.
 
 Run `npm install` from the root of repository
 
-## Environment variables
+## Runtime configuration
 
-You can modify the webpack.common.js and webpack.dev.js to modify your local dev environnement
-
-For reference:
-
-- SERVER_PROTOCOL: The protocol to be used for http requests from the client. Defaults to "https://".
-- GEOSERVER_URL: The geoserver installation to be used for the client, *without* the /geoserver. Defaults to "geoimagenetdev.crim.ca".
-- GEOIMAGENET_API_URL: Url to GeoImageNet api. Defaults to "geoimagenetdev.crim.ca/api/v1".
-- ANNOTATION_NAMESPACE_URI: The geoserver namespace uri of the annotation data. Defaults to "geoimagenet.public.crim.ca".
-- ANNOTATION_NAMESPACE: The geoserver namespace of the annotation data. Defaults to "GEOIMAGENET_PUBLIC".
-- ANNOTATION_LAYER: The geoserver layer configured to accept annotations. Defaults to "annotation".
+The URLs and other settings are not built into the bundle. `index.html` loads `/config.js` before the bundle; it sets `window.GEOSERVER_URL`, `GEOIMAGENET_API_URL`, `MAGPIE_ENDPOINT`, `GRAPHQL_ENDPOINT`, `ML_ENDPOINT`, `CONTACT_EMAIL`, `ANNOTATION_NAMESPACE`, `ANNOTATION_LAYER`, `THELPER_MODEL_UPLOAD_INSTRUCTIONS` and `FRONTEND_JS_SENTRY_DSN`. See `config.example.js`. In a deployment, nginx (geoimagenet-compose) generates it; the image is the same everywhere. Without it the page shows "Configuration missing".
 
 ## Development
 
-Run `npm run dev-server` to launch a dev instance
+Run `npm run dev-server` to launch a dev instance, then `cp config.example.js dist/config.js` and edit the URLs (`dist/` is gitignored; it is emptied at each start, so copy after the server is up).
 
 ## Production
 
-Run `npm run prod` to produce a production ready webpack bundle. Note that it will not launch it's own instance. 
+Run `npx webpack --config webpack.prod.js` (or `npm run prod`, which also builds the docs) to produce a production ready webpack bundle. Note that it will not launch it's own instance. 
 
 You can always install and use the npm library http-server to selfhost it, but GIN compose is setup to directly serve the produced 
 bundle, so it is possible to build a new docker image of the frontend to test it with a local instance of the compose repository.
