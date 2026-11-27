@@ -1,12 +1,4 @@
 // @flow strict
-/**
- * We need a bing api key for the aerial base maps to be displayed.
- * @todo copied from other CRIM projects, at some point we need something that is not subject to stop working randomly.
- * @type {string}
- */
-
-export const BING_API_KEY = 'AtXX65CBBfZXBxm6oMyf_5idMAMI7W6a5GuZ5acVcrYi6lCQayiiBz7_aMHB7JR7';
-
 export const CUSTOM_GEOIM_IMAGE_LAYER = 'custom_geiom_image_layer';
 
 export const Z_INDEX = {
@@ -49,18 +41,11 @@ export const ANNOTATION_STATUS_AS_ARRAY = [
   'deleted',
 ];
 
-export const ALLOWED_BING_MAPS = [
-  {
-    title: 'Aerial with labels',
-    imagerySet: 'AerialWithLabels',
-    visible: false,
-  },
-  {
-    title: 'Aerial',
-    imagerySet: 'Aerial',
-    visible: false,
-  },
-];
+/**
+ * Mapbox satellite base map. The public access token comes from /config.js (window.MAPBOX_TOKEN,
+ * from env.local), never from the image; without a token the layer is not shown.
+ */
+export const MAPBOX_SATELLITE_URL = 'https://api.mapbox.com/v4/mapbox.satellite/{z}/{x}/{y}.jpg90?access_token=';
 
 /**
  * The default view used by the application, this represents a center around Canada.

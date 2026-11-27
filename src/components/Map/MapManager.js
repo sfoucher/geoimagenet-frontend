@@ -24,10 +24,10 @@ import {
 import { GeoJSON, WMSCapabilities, WKT } from 'ol/format';
 import TileLayer from 'ol/layer/Tile';
 import {
-  BingMaps,
   Cluster,
   OSM,
   TileWMS,
+  XYZ,
 } from 'ol/source';
 import TileGrid from 'ol/tilegrid/TileGrid';
 import VectorLayer from 'ol/layer/Vector';
@@ -41,10 +41,9 @@ import {
 import { NotificationManager } from 'react-notifications';
 import {
   MODE,
-  BING_API_KEY,
   Z_INDEX,
   ANNOTATION_STATUS_AS_ARRAY,
-  ALLOWED_BING_MAPS,
+  MAPBOX_SATELLITE_URL,
   CUSTOM_GEOIM_IMAGE_LAYER,
   VALID_OPENLAYERS_ANNOTATION_RESOLUTION,
   READ,
@@ -419,19 +418,21 @@ export class MapManager {
       visible: true, // default base map
     }));
 
-    ALLOWED_BING_MAPS.forEach((bing_map) => {
+    const mapboxToken = window.MAPBOX_TOKEN;
+    if (mapboxToken && mapboxToken !== 'none') {
       baseMaps.push(new TileLayer({
-        title: bing_map.title,
+        title: 'Mapbox Satellite',
         type: 'base',
-        preload: Infinity,
-        source: new BingMaps({
-          key: BING_API_KEY,
-          imagerySet: bing_map.imagerySet,
+        source: new XYZ({
+          url: MAPBOX_SATELLITE_URL + encodeURIComponent(mapboxToken),
+          attributions: '© <a href="https://www.mapbox.com/about/maps/">Mapbox</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+          maxZoom: 19,
+          crossOrigin: 'anonymous',
         }),
         zIndex: Z_INDEX.BASEMAP,
-        visible: bing_map.visible,
+        visible: false,
       }));
-    });
+    }
 
     const NRG_layers = [];
     const RGB_layers = [];

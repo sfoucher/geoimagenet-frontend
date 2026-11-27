@@ -12,3 +12,5 @@ window.ANNOTATION_NAMESPACE = 'GeoImageNet';
 window.ANNOTATION_LAYER = 'annotation';
 window.THELPER_MODEL_UPLOAD_INSTRUCTIONS = 'https://thelper.readthedocs.io/en/latest/user-guide.html#export-model';
 window.FRONTEND_JS_SENTRY_DSN = ''; // empty: Sentry disabled
+// Mapbox public token (pk...) for the satellite base map; 'none' hides that layer.
+window.MAPBOX_TOKEN = 'none';
