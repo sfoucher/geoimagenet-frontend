@@ -416,7 +416,7 @@ export class MapManager {
       type: 'base',
       source: new OSM(),
       zIndex: Z_INDEX.BASEMAP,
-      visible: false,
+      visible: true, // default base map
     }));
 
     ALLOWED_BING_MAPS.forEach((bing_map) => {

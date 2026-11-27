@@ -58,7 +58,7 @@ export const ALLOWED_BING_MAPS = [
   {
     title: 'Aerial',
     imagerySet: 'Aerial',
-    visible: true,
+    visible: false,
   },
 ];
 
